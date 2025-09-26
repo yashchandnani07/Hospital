@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class OmcsConfig(AppConfig):
+class HospitalManagementSystemConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'OMCS'
+    name = 'HospitalManagementSystem'

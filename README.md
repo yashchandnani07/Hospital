@@ -157,11 +157,26 @@ python manage.py runserver
 http://127.0.0.1:8000/
 ```
 
-The default admin credentials are:
-- Username: admin
-- Password: admin123
+## Testing the Application
+
+### Default Credentials
+- Admin Username: admin
+- Admin Password: admin123
 
 Note: For security reasons, change the default admin password after first login.
+
+### Features Testing Guide
+1. **Homepage**: Visit `http://127.0.0.1:8000/` to access the main page with options for Admin, Doctor, and Patient
+2. **Admin Panel**: Login at `/Adminlogin` to manage hospitals, doctors, and appointments
+3. **Doctor Portal**: Access at `/doctorlogin` to approve appointments and manage profile
+4. **Patient Portal**: Access at `/patientlogin` to book appointments and manage info
+5. **About Page**: Check the new about page via the "About Us" link
+6. **Django Admin**: Access advanced features at `/admin/`
+
+### Quick Setup for New Users
+- Run `setup_project.bat` to initialize the environment
+- Run `start_server.bat` to start the server
+- Visit `http://127.0.0.1:8000/` to use the application
 
 
 

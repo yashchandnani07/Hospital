@@ -985,11 +985,11 @@ def show_patient_info(request):
 
 def Adminlogin(request):
     if request.method == 'POST':
-        email = request.POST['username'] 
+        username = request.POST['username'] 
         password = request.POST['password']
         try:
-            my_Admin = Admin.objects.get(email=email) 
-            if check_password(password, make_password(my_Admin.password)):
+            my_Admin = Admin.objects.get(username=username) 
+            if check_password(password, my_Admin.password):
                 # Password is correct, log in the user 
                 # ... 
                 print("Succesfully logged in !!")
@@ -1007,10 +1007,10 @@ def Adminlogin(request):
 
                 return render(request,'Admin_login.html') 
         except Admin.DoesNotExist:
-            # User with the given email does not exist, show an error message
+            # User with the given username does not exist, show an error message
             # ...
-            messages.error(request,'No account exists with given email!')
-            print(" Admin with given email does not exist") 
+            messages.error(request,'No account exists with given username!')
+            print(" Admin with given username does not exist") 
             return render(request,'Admin_login.html') 
     else:
         # Render the login form

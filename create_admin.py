@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Script to create an admin user for the OMCS application."""
+"""Script to create an admin user for the Hospital Management System application."""
 import os
 import sys
 import django
@@ -10,7 +10,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'SE_project.settings')
 django.setup()
 
 # Import the custom models after Django setup
-from OMCS.models import Admin
+from HospitalManagementSystem.models import Admin
 
 # Create admin user
 admin_username = 'admin'
@@ -34,3 +34,8 @@ if not Admin.objects.filter(username=admin_username).exists():
     print(f'Password: {admin_password}')
 else:
     print(f'Admin user {admin_username} already exists!')
+    # Update the existing admin's password just in case
+    existing_admin = Admin.objects.get(username=admin_username)
+    existing_admin.password = make_password(admin_password)
+    existing_admin.save()
+    print(f'Admin user {admin_username} password updated successfully!')
