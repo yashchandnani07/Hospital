@@ -91,71 +91,62 @@ Make sure to use a compatible version of Python and update the dependencies as n
 
 ## Installation
 
-To install and run the Hospital Management System application, follow these steps:
+Clone the repository
 
-1. Clone the repository or download the project files:
 ```bash
-git clone <your-repository-url>
-```
-
-2. Navigate to the project directory:
-```bash
+git clone https://github.com/yashchandnani07/Hospital.git
 cd HospitalManagementSystem
 ```
 
-3. Create a virtual environment:
+Create and activate a virtual environment
+
 ```bash
 python -m venv env
 ```
 
-4. Activate the virtual environment:
-- For Windows:
+Windows:
+
 ```bash
 env\Scripts\activate
 ```
-- For Linux/macOS:
+
+Linux/macOS:
+
 ```bash
 source env/bin/activate
 ```
 
-5. Install the required dependencies:
+Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Usage
 
-### Option 1: Using Setup Script (Recommended for New Users)
-1. Run the setup script to prepare the environment:
+Option 1: Using Setup Script (Easy)
 ```bash
-setup_project.bat
+setup_project.bat   # prepares environment
+start_server.bat    # starts the server
 ```
 
-2. Start the development server:
+Option 2: Manual Setup
 ```bash
-start_server.bat
+python manage.py migrate         # set up database
+python manage.py createsuperuser # create admin account
+python manage.py runserver       # start development server
 ```
 
-### Option 2: Manual Setup
-1. Set up the database:
-```bash
-python manage.py migrate
-```
+Open your browser at:
 
-2. Create a superuser (admin) account:
-```bash
-python manage.py createsuperuser
-```
-
-3. Run the development server:
-```bash
-python manage.py runserver
-```
-
-4. Access the Hospital Management System application in your web browser:
-```bash
 http://127.0.0.1:8000/
-```
+
+Default Credentials (for testing)
+
+Admin Username: admin
+Admin Password: admin123
+
+⚠️ Change the password after first login for security.
 
 ## Testing the Application
 
