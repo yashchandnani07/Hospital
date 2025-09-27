@@ -66,17 +66,18 @@ class patient(models.Model):
         return check_password(password, self.password)
     
     address = models.CharField(max_length=100, default="")
-    pincode_regex = RegexValidator(regex=r'[0-9]{6}$', message="Enter a valid Indian pincode.")
+    pincode_regex = RegexValidator(regex=r'^[0-9]{6}$', message="Enter a valid Indian pincode.")
     pincode = models.CharField(max_length=6, validators=[pincode_regex])
     description = models.CharField(max_length=100, default="")
+    isdelete = models.BooleanField(default=False)
 
 
 class appointments(models.Model):
     doctorid = models.PositiveIntegerField()
     date = models.DateField()
-    morning = []
-    afternoon = []
-    evening = []
+    morning = models.JSONField(default=list)
+    afternoon = models.JSONField(default=list)
+    evening = models.JSONField(default=list)
 
 
 class bookedappointments(models.Model):

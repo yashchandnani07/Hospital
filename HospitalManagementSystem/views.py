@@ -8,7 +8,6 @@ from django.forms.models import model_to_dict
 from django.views import View
 from django.http import HttpResponseBadRequest, JsonResponse
 from datetime import date,timedelta
-from django.core.mail import send_mail
 import json
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib import messages
@@ -157,7 +156,7 @@ def addnewdoctor(request):
         #     messages.error(request, 'This username already exists.')
         #     return redirect('/addnewdoctor/') 
         
-        newdoctor=pending_doctors(name=name,email=email,password=hashed_password,gender=gender,phone_number=phone,address=address,specialization=specialization,experience=experience,age=age,hospitalid=my_hospital.id,pincode=my_hospital.pincode)#,pdf_file=pdf_file)
+        newdoctor=pending_doctors(name=name,email=email,password=hashed_password,gender=gender,phone_number=phone,address=address,specialization=specialization,experience=experience,age=age,hospitalid=my_hospital.id,pincode=my_hospital.pincode,isdelete=False)#,pdf_file=pdf_file)
         newdoctor.save()
         # response_data = {'success': 'Data was successfully saved.'}
         # # Return the response as a JSON-encoded string
@@ -1152,17 +1151,9 @@ def process_doctors(request):
                 print("doctor id:")
                 print(id)
                 pending_doctor = get_object_or_404(pending_doctors, id=id)
-                newdoctor = doctor(name=pending_doctor.name, email=pending_doctor.email, password=pending_doctor.password, gender=pending_doctor.gender, phone_number=pending_doctor.phone_number, address=pending_doctor.address, specialization=pending_doctor.specialization, experience=pending_doctor.experience, age=pending_doctor.age, hospitalid=pending_doctor.hospitalid, pincode=pending_doctor.pincode)
+                newdoctor = doctor(name=pending_doctor.name, email=pending_doctor.email, password=pending_doctor.password, gender=pending_doctor.gender, phone_number=pending_doctor.phone_number, address=pending_doctor.address, specialization=pending_doctor.specialization, experience=pending_doctor.experience, age=pending_doctor.age, hospitalid=pending_doctor.hospitalid, pincode=pending_doctor.pincode, isdelete=False)
                 newdoctor.save()
 
-                subject = 'OMCS Confirmation'
-                message = 'Congrats!! Your (doctor)request is approved ' 
-                from_email = settings.DEFAULT_FROM_EMAIL
-                recipient_list = [pending_doctor.email]      
-                # if pending_doctor:
-                send_mail(subject, message, from_email, recipient_list)
-                # else:
-                    # print("***************") 
                 print("approve_doctor in views")
 
                 pending_doctor.delete()
@@ -1177,18 +1168,6 @@ def process_doctors(request):
                 pending_doctor = get_object_or_404(pending_doctors, id=id) 
                 
                 print("decline_doctor in views")
-                
-                subject = 'OMCS Declination'
-                message = 'Sorry!! Your (doctor)request is rejected ' 
-                from_email = settings.DEFAULT_FROM_EMAIL
-                recipient_list = [pending_doctor.email] 
-                print(recipient_list) 
-                # if pending_doctor:
-                send_mail(subject, message, from_email, recipient_list)
-                # else:
-                    # print("***************")      
-                # send_mail(subject, message, from_email, recipient_list)
-                print("Mail sent in decline_doctor in views")
 
                 pending_doctor.delete() 
                 # Perform the action for the doctor with the given ID

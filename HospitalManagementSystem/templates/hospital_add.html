@@ -6,8 +6,8 @@
   <!-- ---------------------------------------------------- -->
   <script>
     function validateForm() {
-var phone = document.getElementById("phone").value;
-var pincode = document.getElementById("pincode").value;
+var phone = document.querySelector("input[name='phone_number']").value;
+var pincode = document.querySelector("input[name='pincode']").value;
 
 if (phone.length !== 10) {
   alert("Phone number should contain exactly 10 digits");
@@ -544,20 +544,23 @@ input.hamburger-checkbox {
                     </div>
                 {% endfor %}
             {% endif %}
+            
+            
 
 <div class="wave-group">
-  <input required="" type="text" class="input" name="name" placeholder="" id="name">
+  <input required="" type="text" class="input" name="name" placeholder="" id="name" value="{{ form.name.value|default:'' }}">
   <span class="bar"></span>
   <label class="label">
     <span class="label-char" style="--index: 0">N</span>
     <span class="label-char" style="--index: 1">a</span>
     <span class="label-char" style="--index: 2">m</span>
     <span class="label-char" style="--index: 3">e</span>
+    <span class="label-char" style="--index: 4">*</span>
   </label>
 </div>
 <br>
 <div class="wave-group">
-  <input required="" type="number" class="input" name="phone_number" placeholder="" id="phone">
+  <input required="" type="number" class="input" name="phone_number" placeholder="" id="phone" value="{{ form.phone_number.value|default:'' }}">
   <span class="bar"></span>
   <label class="label">
     <span class="label-char" style="--index: 1">P</span>
@@ -565,12 +568,13 @@ input.hamburger-checkbox {
     <span class="label-char" style="--index: 3">o</span>
     <span class="label-char" style="--index: 3">n</span>
     <span class="label-char" style="--index: 3">e</span>
+    <span class="label-char" style="--index: 4">*</span>
   </label>
 </div>
 <br>
 
 <div class="wave-group">
-  <input required="" type="text" class="input" name="email" placeholder="" id="email">
+  <input required="" type="text" class="input" name="email" placeholder="" id="email" value="{{ form.email.value|default:'' }}">
   <span class="bar"></span>
   <label class="label">
     <span class="label-char" style="--index: 0">E</span>
@@ -578,10 +582,11 @@ input.hamburger-checkbox {
     <span class="label-char" style="--index: 2">a</span>
     <span class="label-char" style="--index: 3">i</span>
     <span class="label-char" style="--index: 3">l</span>
+    <span class="label-char" style="--index: 4">*</span>
   </label>
 </div>
   <div class="wave-group">
-      <input required="" type="text" class="input" name="address" placeholder="" id="address">
+      <input required="" type="text" class="input" name="address" placeholder="" id="address" value="{{ form.address.value|default:'' }}">
       <span class="bar"></span>
       <label class="label">
         <span class="label-char" style="--index: 0">A</span>
@@ -591,10 +596,11 @@ input.hamburger-checkbox {
         <span class="label-char" style="--index: 3">e</span>
         <span class="label-char" style="--index: 3">s</span>
         <span class="label-char" style="--index: 3">s</span>
+        <span class="label-char" style="--index: 4">*</span>
       </label>
     </div>
     <div class="wave-group">
-      <input required="" type="number" class="input" name="pincode" placeholder="" id="pincode" minlength="6" maxlength="6">
+      <input required="" type="number" class="input" name="pincode" placeholder="" id="pincode" minlength="6" maxlength="6" value="{{ form.pincode.value|default:'' }}">
       <span class="bar"></span>
       <label class="label">
         <span class="label-char" style="--index: 0">P</span>
@@ -604,10 +610,11 @@ input.hamburger-checkbox {
         <span class="label-char" style="--index: 3">o</span>
         <span class="label-char" style="--index: 3">d</span>
         <span class="label-char" style="--index: 3">e</span>
+        <span class="label-char" style="--index: 4">*</span>
       </label>
     </div>
     <div class="wave-group">
-      <input required="" type="text" class="input" name="description" placeholder="" id="description">
+      <input required="" type="text" class="input" name="description" placeholder="" id="description" value="{{ form.description.value|default:'' }}">
       <span class="bar"></span>
       <label class="label">
         <span class="label-char" style="--index: 0">D</span>
@@ -621,6 +628,7 @@ input.hamburger-checkbox {
         <span class="label-char" style="--index: 3">i</span>
         <span class="label-char" style="--index: 3">o</span>
         <span class="label-char" style="--index: 3">n</span>
+        <span class="label-char" style="--index: 4">*</span>
 
       </label>
     </div>
